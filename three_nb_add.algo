@@ -1,0 +1,38 @@
+ALGORITHM sentence
+VAR
+   numb, vow, i, ESP, NUMB_char : INTEGER;
+   a : STRING;
+BEGIN
+      
+    REPEAT
+        Read(a)
+    UNTIL (a[length(a)-1] = ".")
+
+    NUMB_char := 0
+
+    FOR i FROM 0 TO (length(a)-1) STEP 1 DO 
+        
+        NUMB_char := NUMB_char + 1
+         
+    END_FOR
+
+    ESP := 1
+    vow := 0
+
+    FOR i FROM 0 TO (length(a)-1) STEP 1 DO
+
+        IF a[i] = " " THEN
+            ESP := ESP + 1
+        END_IF
+
+        IF a[i].upper() = 'A' OR a[i].upper() = 'O' OR a[i].upper() = 'U' OR a[i].upper() = 'I' OR a[i].upper() = 'E' THEN
+            vow := vow + 1
+        END_IF
+
+    END_FOR
+
+    Write("the number of words is:", ESP)
+    Write("the number of vowels is:", vow)
+    Write("the number of characters is:", NUMB_char)
+
+END
